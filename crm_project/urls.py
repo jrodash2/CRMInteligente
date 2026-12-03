@@ -11,5 +11,6 @@ urlpatterns = [
     path('whatsapp/', include('whatsapp_app.urls')),
     path('campanas/', include('campanas_app.urls')),
     path('prospectos/', include('prospectos_app.urls')),
+    path('inteligencia/', include('inteligencia_app.urls')),
     path('', include('clientes_app.urls')),
 ]
