@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="heading"><div><h1>Dashboard ejecutivo</h1><p class="muted">Indicadores consolidados del CRM.</p></div></div>
+<section class="card"><form method="get" class="search">{{ form.as_p }}<button class="primary">Consultar</button><button class="secondary" name="formato" value="xlsx">Exportar Excel</button><button class="secondary" name="formato" value="pdf">Exportar PDF</button></form><p class="muted">Los estados son actuales para registros creados durante el período. Los seguimientos vencidos son globales a la fecha de consulta.</p></section>
+{% if datos %}<div class="metrics">{% for label,n in datos.indicadores %}<article class="card"><span>{{ label }}</span><strong>{{ n }}</strong></article>{% endfor %}</div>
+<div class="metrics">{% for titulo,filas in datos.secciones %}<section class="card"><h2>{{ titulo }}</h2><div class="table-wrap"><table><tbody>{% for label,n in filas %}<tr><td>{{ label }}</td><td>{{ n }}</td></tr>{% empty %}<tr><td>Sin registros</td><td>0</td></tr>{% endfor %}</tbody></table></div></section>{% endfor %}</div>{% endif %}
+{% endblock %}
