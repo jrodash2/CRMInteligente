@@ -18,3 +18,12 @@ Base Django, migración inicial, login, dashboard, clientes, consentimiento y pr
 
 ## Pruebas
 Con DEBUG=1 y sin DB_NAME, ejecutar `python manage.py test` y `python manage.py check`.
+
+## WhatsApp — fase inicial
+Configurar las variables WHATSAPP_* en .env privado. Usar una versión Graph API admitida por Meta al momento de configurar. Registrar la URL HTTPS /whatsapp/webhook/ en Meta y suscribir el evento messages. Crear plantillas sin variables en el administrador solo tras comprobar aprobación en Meta. El servicio encolar() requiere consentimiento vigente. La interfaz de campañas y alta de envíos queda pendiente. No activar WHATSAPP_SEND_ENABLED hasta verificar credenciales, pruebas, bajas y límites. Ejecutar python manage.py migrate y collectstatic.
+
+Cron cPanel (ejemplo, sustituir rutas reales y verificar frecuencia admitida):
+
+    */5 * * * * /ruta/virtualenv/bin/python /ruta/CRMInteligente/manage.py procesar_whatsapp
+
+Procesa hasta diez registros por ejecución. Los estados procesando e incierto requieren conciliación manual, no reenvío ciego. No hay sincronización automática de aprobación de plantillas, costos ni conversaciones agrupadas todavía. Las pruebas de integración real y despliegue están pendientes.
