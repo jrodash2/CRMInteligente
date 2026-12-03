@@ -13,6 +13,7 @@ class Plantilla(models.Model):
 
 class Mensaje(models.Model):
     ESTADOS = [(s,s) for s in ('pendiente','procesando','aceptado','sent','delivered','read','failed','incierto','cancelado','recibido')]
+    campana = models.ForeignKey('campanas_app.Campana', null=True, blank=True, on_delete=models.PROTECT, related_name='mensajes')
     cliente = models.ForeignKey(Cliente, null=True, blank=True, on_delete=models.SET_NULL)
     plantilla = models.ForeignKey(Plantilla, null=True, blank=True, on_delete=models.PROTECT)
     numero = models.CharField(max_length=20)
@@ -24,5 +25,7 @@ class Mensaje(models.Model):
     programado = models.DateTimeField(default=timezone.now, db_index=True)
     creado = models.DateTimeField(auto_now_add=True)
     actualizado = models.DateTimeField(auto_now=True)
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=('campana','numero'),name='wa_campana_numero_unico')]
     def __str__(self):
         return f'{self.numero} - {self.estado}'
