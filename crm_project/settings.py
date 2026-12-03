@@ -13,12 +13,15 @@ MIDDLEWARE = ['django.middleware.security.SecurityMiddleware','django.contrib.se
 ROOT_URLCONF = 'crm_project.urls'
 TEMPLATES = [{'BACKEND':'django.template.backends.django.DjangoTemplates','DIRS':[BASE_DIR / 'templates'],'APP_DIRS':True,'OPTIONS':{'context_processors':['django.template.context_processors.request','django.contrib.auth.context_processors.auth','django.contrib.messages.context_processors.messages']}}]
 WSGI_APPLICATION = 'crm_project.wsgi.application'
-if os.getenv('DB_NAME'):
+DB_ENGINE = os.getenv('DB_ENGINE','postgresql')
+if os.getenv('DB_NAME') and DB_ENGINE == 'postgresql':
+    DATABASES = {'default':{'ENGINE':'django.db.backends.postgresql','NAME':os.environ['DB_NAME'],'USER':os.environ['DB_USER'],'PASSWORD':os.environ['DB_PASSWORD'],'HOST':os.getenv('DB_HOST','127.0.0.1'),'PORT':os.getenv('DB_PORT','5432')}}
+elif os.getenv('DB_NAME') and DB_ENGINE == 'mysql':
     DATABASES = {'default':{'ENGINE':'django.db.backends.mysql','NAME':os.environ['DB_NAME'],'USER':os.environ['DB_USER'],'PASSWORD':os.environ['DB_PASSWORD'],'HOST':os.getenv('DB_HOST','localhost'),'PORT':os.getenv('DB_PORT','3306'),'OPTIONS':{'charset':'utf8mb4'}}}
-elif DEBUG:
+elif DEBUG and DB_ENGINE == 'sqlite':
     DATABASES = {'default':{'ENGINE':'django.db.backends.sqlite3','NAME':BASE_DIR / 'db.sqlite3'}}
 else:
-    raise RuntimeError('Configure MariaDB para producción')
+    raise RuntimeError('Configure DB_ENGINE y credenciales de la base de datos')
 AUTH_PASSWORD_VALIDATORS = [{'NAME':'django.contrib.auth.password_validation.' + name} for name in ['UserAttributeSimilarityValidator','MinimumLengthValidator','CommonPasswordValidator','NumericPasswordValidator']]
 LANGUAGE_CODE = 'es-gt'
 TIME_ZONE = 'America/Guatemala'
@@ -60,3 +63,6 @@ GRAPH_MAX_PAGES = max(1,min(10,int(os.getenv('GRAPH_MAX_PAGES','2'))))
 
 # Central scheduler (Linux/cPanel).
 AUTOMATIZACIONES_ENABLED = os.getenv('AUTOMATIZACIONES_ENABLED','0') == '1'
+
+WHATSAPP_TEST_MODE = os.getenv('WHATSAPP_TEST_MODE','1') == '1'
+WHATSAPP_TEST_RECIPIENTS = [x.strip() for x in os.getenv('WHATSAPP_TEST_RECIPIENTS','').split(',') if x.strip()]
