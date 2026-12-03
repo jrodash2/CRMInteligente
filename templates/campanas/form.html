@@ -1,0 +1,2 @@
+{% extends 'base.html' %}
+{% block content %}<h1>Nueva campaña</h1><p class="muted">Solo clientes con autorización registrada. Guardar no inicia envíos.</p><section class="card form-card"><form method="post">{% csrf_token %}{{ form.as_p }}<button class="primary">Guardar borrador</button> <a class="secondary" href="{% url 'campanas_lista' %}">Cancelar</a></form></section>{% endblock %}
