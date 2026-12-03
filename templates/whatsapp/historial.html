@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>WhatsApp Business</h1><p class="muted">Historial de mensajes y estados de entrega.</p>
+{% if not enabled %}<div class="notice">Envíos desactivados. Configure y valide Meta antes de activarlos.</div>{% endif %}
+<section class="card"><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Número</th><th>Dirección</th><th>Plantilla / mensaje</th><th>Estado</th></tr></thead><tbody>
+{% for m in page %}<tr><td>{{ m.creado|date:'d/m/Y H:i' }}</td><td>{{ m.numero }}</td><td>{{ m.direccion }}</td><td>{{ m.plantilla|default_if_none:'' }} {{ m.texto|truncatechars:100 }}</td><td>{{ m.estado }}</td></tr>{% empty %}<tr><td colspan="5">No hay mensajes registrados.</td></tr>{% endfor %}
+</tbody></table></div><div class="pagination">{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">Anterior</a>{% endif %}Página {{ page.number }} de {{ page.paginator.num_pages }}{% if page.has_next %}<a href="?page={{ page.next_page_number }}">Siguiente</a>{% endif %}</div></section>
+{% endblock %}
