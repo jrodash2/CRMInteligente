@@ -15,6 +15,9 @@ class Command(BaseCommand):
         if not settings.WHATSAPP_SEND_ENABLED:
             self.stdout.write('Envíos desactivados.')
             return
+        if settings.DEBUG or settings.WHATSAPP_TEST_MODE:
+            self.stdout.write('Cola masiva bloqueada en modo local/prueba. Use probar_whatsapp.')
+            return
         ids = list(Mensaje.objects.filter(estado='pendiente', direccion='saliente', programado__lte=timezone.now()).order_by('programado','pk').values_list('pk',flat=True)[:10])
         for pk in ids:
             with transaction.atomic():
