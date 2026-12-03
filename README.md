@@ -45,3 +45,10 @@ Cron cPanel, ejemplo con rutas por sustituir:
     0 * * * * /ruta/virtualenv/bin/python /ruta/CRMInteligente/manage.py sincronizar_correo
 
 Pendientes: pruebas ejecutadas, OAuth real, sincronización incremental, retención, clasificación automática, respuestas/borradores en Outlook y despliegue.
+
+## Motor de automatizaciones
+Ruta /automatizaciones/. Ejecutar migraciones para crear tres tareas inactivas: WhatsApp (15 min), correo (60 min) e informe comercial (1440 min). Asignar permisos view_tarea, change_tarea, view_ejecucion y view_informediario según rol. Activar AUTOMATIZACIONES_ENABLED solo tras validar el despliegue. Cada integración conserva su interruptor independiente. En cPanel Linux, usar un único cron (no duplicar con los comandos individuales anteriores):
+
+    */15 * * * * /ruta/virtualenv/bin/python /ruta/CRMInteligente/manage.py ejecutar_automatizaciones
+
+Confirmar frecuencia admitida y rutas reales. El comando utiliza flock local y una reserva en base de datos; no ejecutarlo simultáneamente desde otros servidores ni programar los comandos de integración por separado. Una ejecución interrumpida queda en estado ejecutando y bloquea esa tarea; se necesita conciliación manual antes de cambiar su estado. No reintentar envíos ambiguos. Desactivar una tarea no detiene una ejecución iniciada. Los informes son instantáneas del CRM, no búsquedas externas; se actualizan por fecha local y no se distribuyen automáticamente. Las frecuencias son intervalos desde la última reserva, no horas fijas de calendario. Los informes contienen contadores agregados; no enviar por correo automáticamente. Las pruebas incluidas no han sido ejecutadas y faltan validación de concurrencia MariaDB, recuperación operativa y despliegue.
