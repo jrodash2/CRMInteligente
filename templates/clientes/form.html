@@ -1,0 +1,2 @@
+{% extends 'base.html' %}
+{% block content %}<h1>{{ titulo }}</h1><section class="card form-card"><form method="post">{% csrf_token %}{{ form.as_p }}<button class="primary">Guardar</button> <a class="secondary" href="{% url 'clientes_lista' %}">Cancelar</a></form></section>{% endblock %}
