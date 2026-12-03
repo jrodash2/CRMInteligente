@@ -17,7 +17,7 @@ Verificar versiones de Python y MariaDB y disponibilidad de mysqlclient. Crear a
 Base Django, migración inicial, login, dashboard, clientes, consentimiento y pruebas incluidas (ejecución pendiente). Asignar permisos de clientes a usuarios mediante el administrador Django. Pendientes: campañas, API Meta, webhooks, IA, correo y despliegue. No se enviarán mensajes sin consentimiento documentado y plantillas autorizadas cuando correspondan.
 
 ## Pruebas
-Con DEBUG=1 y sin DB_NAME, ejecutar `python manage.py test` y `python manage.py check`.
+Con DEBUG=1 y PostgreSQL local configurado, ejecutar `python manage.py test` y `python manage.py check`.
 
 ## WhatsApp — fase inicial
 Configurar las variables WHATSAPP_* en .env privado. Usar una versión Graph API admitida por Meta al momento de configurar. Registrar la URL HTTPS /whatsapp/webhook/ en Meta y suscribir el evento messages. Crear plantillas sin variables en el administrador solo tras comprobar aprobación en Meta. El servicio encolar() requiere consentimiento vigente. La interfaz de campañas y alta de envíos queda pendiente. No activar WHATSAPP_SEND_ENABLED hasta verificar credenciales, pruebas, bajas y límites. Ejecutar python manage.py migrate y collectstatic.
@@ -55,3 +55,6 @@ Confirmar frecuencia admitida y rutas reales. El comando utiliza flock local y u
 
 ## Dashboard ejecutivo y exportaciones
 Ruta /reportes/. Requiere permisos de lectura de clientes, prospectos, mensajes, campañas, correo, borradores IA y ejecuciones. Período predeterminado de 30 días, máximo 366 días. Excel con resumen y hojas por distribución; PDF con tablas y paginación. Solo datos agregados, sin direcciones de contacto ni contenido de mensajes. Los estados son actuales de registros del período, no transiciones históricas; seguimientos vencidos es una métrica global actual. Instalar reportlab y ejecutar pruebas antes de producción. No se han validado archivos renderizados ni rendimiento con volumen real.
+
+## Entorno local Windows con PostgreSQL 17
+Ver docs/LOCAL.md. Usar requirements-local.txt y .env.local.example. PostgreSQL es el motor predeterminado; SQLite solo se habilita explícitamente para pruebas aisladas con DB_ENGINE=sqlite y DEBUG=1. Para Namecheap confirmar versión PostgreSQL >=14; si se usa MariaDB configurar DB_ENGINE=mysql y DB_PORT=3306. No activar producción en un entorno de desarrollo. Cola masiva bloqueada cuando DEBUG=1 o WHATSAPP_TEST_MODE=1. Usar únicamente el comando probar_whatsapp con número propio autorizado de prueba.
