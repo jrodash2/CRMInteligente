@@ -17,6 +17,10 @@ def encolar(cliente, plantilla, programado):
 def enviar_plantilla(mensaje):
     if not settings.WHATSAPP_SEND_ENABLED:
         raise RuntimeError('Envíos desactivados')
+    if settings.DEBUG and not settings.WHATSAPP_TEST_MODE:
+        raise RuntimeError('El entorno local exige modo de prueba.')
+    if settings.WHATSAPP_TEST_MODE and mensaje.numero not in settings.WHATSAPP_TEST_RECIPIENTS:
+        raise RuntimeError('Destinatario fuera de lista de prueba.')
     version = settings.WHATSAPP_API_VERSION
     phone = settings.WHATSAPP_PHONE_ID
     if not re.fullmatch(r'v\d+\.\d+', version) or not phone.isdigit() or not settings.WHATSAPP_TOKEN:
