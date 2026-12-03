@@ -27,3 +27,6 @@ Cron cPanel (ejemplo, sustituir rutas reales y verificar frecuencia admitida):
     */5 * * * * /ruta/virtualenv/bin/python /ruta/CRMInteligente/manage.py procesar_whatsapp
 
 Procesa hasta diez registros por ejecución. Los estados procesando e incierto requieren conciliación manual, no reenvío ciego. No hay sincronización automática de aprobación de plantillas, costos ni conversaciones agrupadas todavía. Las pruebas de integración real y despliegue están pendientes.
+
+## Campañas comerciales
+Ruta /campanas/. Crear borrador con plantilla activa y hasta 100 contactos autorizados. Asignar permisos view/add_campana y view_cliente al operador y view/aprobar_campana al revisor. La aprobación exige un usuario distinto del autor; genera una cola sin enviar inmediatamente. El permiso cancelar_campana anula mensajes pendientes. Los envíos en curso no pueden retirarse. Los duplicados por número se consolidan por campaña y las bajas se vuelven a comprobar. Importación Excel, límites globales de frecuencia, conciliación de webhooks, pruebas reales y despliegue siguen pendientes. Mantener WHATSAPP_SEND_ENABLED=0 hasta validar todo.
