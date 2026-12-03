@@ -10,5 +10,6 @@ urlpatterns = [
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
     path('whatsapp/', include('whatsapp_app.urls')),
     path('campanas/', include('campanas_app.urls')),
+    path('prospectos/', include('prospectos_app.urls')),
     path('', include('clientes_app.urls')),
 ]
