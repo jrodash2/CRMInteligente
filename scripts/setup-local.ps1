@@ -14,6 +14,14 @@ if (!(Test-Path '.env')) {
     if ($LASTEXITCODE -ne 0) { throw 'No se pudo generar SECRET_KEY.' }
     (Get-Content '.env.local.example' -Raw).Replace("SECRET_KEY=", "SECRET_KEY=$secret") | Set-Content '.env' -Encoding ascii
 }
+Write-Host 'Configure DB_PASSWORD en .env y cree crm_inteligente en PostgreSQL antes de continuar.'
+if (!(Select-String -Path '.env' -Pattern '^DB_PASSWORD=.+
+Invoke-Python manage.py migrate
+Invoke-Python manage.py makemigrations --check --dry-run
+Invoke-Python manage.py test
+Write-Host 'Para crear administrador: .\.venv\Scripts\python.exe manage.py createsuperuser'
+Write-Host 'Para iniciar: .\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000'
+ -Quiet)) { throw 'Configure DB_PASSWORD y ejecute nuevamente este script.' }
 Invoke-Python manage.py check
 Invoke-Python manage.py migrate
 Invoke-Python manage.py makemigrations --check --dry-run
